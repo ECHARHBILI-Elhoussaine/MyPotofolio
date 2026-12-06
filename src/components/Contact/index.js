@@ -1,4 +1,3 @@
-
 import { useEffect, useRef, useState } from 'react'
 
 import emailjs from '@emailjs/browser'
@@ -31,144 +30,142 @@ const Contact = () => {
   }, [])
 
   const sendEmail = async (e) => {
-  e.preventDefault()
-  setLoading(true)
+    e.preventDefault()
+    setLoading(true)
 
-  const fullName = form.current.name.value.trim()
-  const email = form.current.email.value.trim()
+    const fullName = form.current.name.value.trim()
+    const email = form.current.email.value.trim()
 
-  const templateParams = {
-    firstname: fullName.split(' ')[0],
-    name: fullName,
-    subject: form.current.subject.value.trim(),
-    message: form.current.message.value.trim(),
-    email,
-  }
-
-  try {
-    // Vérification de la configuration
-    const serviceId = process.env.REACT_APP_EMAIL_SERVICE_ID
-    const templateId = process.env.REACT_APP_TEMPLATE_ID
-    const publicKey = process.env.REACT_APP_PUBLIC_KEY
-
-    if (!serviceId || !templateId || !publicKey) {
-      throw new Error(
-        'Configuration EmailJS manquante. Vérifiez le fichier .env.'
-      )
+    const templateParams = {
+      firstname: fullName.split(' ')[0],
+      name: fullName,
+      subject: form.current.subject.value.trim(),
+      message: form.current.message.value.trim(),
+      email,
     }
 
-    const result = await emailjs.send(
-      serviceId,
-      templateId,
-      templateParams,
-      publicKey
-    )
+    try {
+      // Vérification de la configuration
+      const serviceId = process.env.REACT_APP_EMAIL_SERVICE_ID
+      const templateId = process.env.REACT_APP_TEMPLATE_ID
+      const publicKey = process.env.REACT_APP_PUBLIC_KEY
 
-    console.log('EmailJS success:', result.status, result.text)
-
-    toast.success('Votre message a été envoyé avec succès !', {
-      position: 'bottom-center',
-      autoClose: 3500,
-      theme: 'dark',
-    })
-
-    form.current.reset()
-  } catch (error) {
-    console.error("Erreur complète EmailJS :", error)
-
-    toast.error(
-      error.text || error.message || "Impossible d'envoyer le message.",
-      {
-        position: 'bottom-center',
-        autoClose: 6000,
-        theme: 'dark',
+      if (!serviceId || !templateId || !publicKey) {
+        throw new Error(
+          'Configuration EmailJS manquante. Vérifiez le fichier .env.'
+        )
       }
-    )
-  } finally {
-    setLoading(false)
+
+      const result = await emailjs.send(
+        serviceId,
+        templateId,
+        templateParams,
+        publicKey
+      )
+
+      console.log('EmailJS success:', result.status, result.text)
+
+      toast.success('Votre message a été envoyé avec succès !', {
+        position: 'bottom-center',
+        autoClose: 3500,
+        theme: 'dark',
+      })
+
+      form.current.reset()
+    } catch (error) {
+      console.error('Erreur complète EmailJS :', error)
+
+      toast.error(
+        error.text || error.message || "Impossible d'envoyer le message.",
+        {
+          position: 'bottom-center',
+          autoClose: 6000,
+          theme: 'dark',
+        }
+      )
+    } finally {
+      setLoading(false)
+    }
   }
-}
+
   return (
     <>
       <div className="container contact-page">
-        <div className="text-zone">
-          <h1>
-            <AnimatedLetters
-              letterClass={letterClass}
-              strArray={contactArray}
-              idx={15}
-            />
-          </h1>
+        {/* 1) Titre */}
+        <h1 className="contact-title">
+          &nbsp;&nbsp;&nbsp;<AnimatedLetters
+            letterClass={letterClass}
+            strArray={contactArray}
+            idx={15}
+          />
+        </h1>
 
+        {/* 2) Texte */}
+        <div className="contact-intro">
           <p>
             Vous avez un projet, une opportunité professionnelle ou une
-            proposition de collaboration ?
-            <br />
-            Je suis ouvert aux échanges autour de la digitalisation,
-            de l'intelligence artificielle et de l'automatisation
-            des processus métiers.
-            <br />
-            N'hésitez pas à me contacter !
+            proposition de collaboration ? Je suis ouvert aux échanges autour
+            de la digitalisation, de l'intelligence artificielle et de
+            l'automatisation des processus métiers. N'hésitez pas à me
+            contacter !
           </p>
-
-          <div className="contact-form">
-            <form ref={form} onSubmit={sendEmail}>
-              <ul>
-                <li className="half">
-                  <input
-                    placeholder="Votre nom complet"
-                    type="text"
-                    name="name"
-                    required
-                  />
-                </li>
-
-                <li className="half">
-                  <input
-                    placeholder="Votre adresse e-mail"
-                    type="email"
-                    name="email"
-                    required
-                  />
-                </li>
-
-                <li>
-                  <input
-                    placeholder="Objet de votre message"
-                    type="text"
-                    name="subject"
-                    required
-                  />
-                </li>
-
-                <li>
-                  <textarea
-                    placeholder="Votre message..."
-                    name="message"
-                    required
-                  />
-                </li>
-
-                <li>
-                  <button
-                    type="submit"
-                    className="flat-button"
-                    disabled={loading}
-                  >
-                    {loading ? (
-                      <ClipLoader color="#fff" size={20} />
-                    ) : (
-                      'ENVOYER'
-                    )}
-                  </button>
-                </li>
-              </ul>
-
-              <ToastContainer />
-            </form>
-          </div>
         </div>
 
+        {/* 3) Formulaire */}
+        <div className="contact-form">
+          <form ref={form} onSubmit={sendEmail}>
+            <ul>
+              <li className="half">
+                <input
+                  placeholder="Votre nom complet"
+                  type="text"
+                  name="name"
+                  required
+                />
+              </li>
+
+              <li className="half">
+                <input
+                  placeholder="Votre adresse e-mail"
+                  type="email"
+                  name="email"
+                  required
+                />
+              </li>
+
+              <li>
+                <input
+                  placeholder="Objet de votre message"
+                  type="text"
+                  name="subject"
+                  required
+                />
+              </li>
+
+              <li>
+                <textarea
+                  placeholder="Votre message..."
+                  name="message"
+                  required
+                />
+              </li>
+
+              <li className="form-actions">
+                <button
+                  type="submit"
+                  className="flat-button"
+                  disabled={loading}
+                >
+                  {loading ? <ClipLoader color="#fff" size={20} /> : 'ENVOYER'}
+                </button>
+              </li>
+            </ul>
+
+            <ToastContainer />
+          </form>
+        </div>
+
+        {/* 4) Carte */}
         <div className="map-wrap">
           <div className="info-map">
             El Houssaine ECHARHBILI
@@ -180,11 +177,7 @@ const Contact = () => {
             +212 689605772
           </div>
 
-          <MapContainer
-            center={location}
-            zoom={12}
-            scrollWheelZoom={false}
-          >
+          <MapContainer center={location} zoom={12} scrollWheelZoom={false}>
             <TileLayer
               url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
               attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'

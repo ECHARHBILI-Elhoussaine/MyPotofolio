@@ -1,125 +1,351 @@
-.contact-form {
+/* =====================================================
+   PAGE « CONTACT » : index.scss
+   Desktop  (> 1024px)  : titre + texte + formulaire à gauche, carte à droite
+   Tablette / mobile (≤ 1024px) : une colonne, l'un après l'autre
+        1. titre   2. texte   3. formulaire   4. carte (en bas)
+   ===================================================== */
+
+@keyframes contactTagFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes contactFadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes contactMapIn {
+  from {
+    opacity: 0;
+    transform: translateX(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* =====================================================
+   DESKTOP (> 1024px)
+   ===================================================== */
+.container.contact-page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  grid-template-rows: minmax(0, 1fr) auto auto auto minmax(0, 1fr);
+  grid-template-areas:
+    '.     map'
+    'title map'
+    'intro map'
+    'form  map'
+    '.     map';
+  column-gap: 4%;
+
   width: 100%;
-  margin-top: 20px;
+  height: 100%;
+  max-height: 100%;
+  box-sizing: border-box;
+  padding: 0 4% 0 calc(60px + 6%); // 60px = largeur de la sidebar
+  overflow-x: hidden;
+  overflow-y: auto;
 
-  ul {
-    padding: 0;
-    margin: 0;
+  /* ---------- Titre ---------- */
+  .contact-title {
+    grid-area: title;
+    position: relative;
+    margin: 0 0 30px;
+    font-family: 'Coolvetica', sans-serif;
+    font-size: clamp(34px, 4.2vw, 53px);
+    font-weight: 400;
+    line-height: 1.15;
+    color: #00ff7f;
+    white-space: nowrap;
 
-    li {
-      padding: 0;
-      margin: 0;
-      border-radius: 0.5rem;
-      list-style: none;
-      margin-bottom: 10px;
-      opacity: 0;
-      overflow: hidden;
-      display: block;
-      clear: both;
-      position: relative;
-      animation: fadeInUp 2s 2s;
-      animation-fill-mode: forwards;
+    &:before {
+      content: '<h1>';
+      position: absolute;
+      left: -10px;
+      margin-top: -10px;
+      font-family: 'La Belle Aurore', cursive;
+      font-size: 18px;
+      line-height: 18px;
+      color: #00ff7f;
+      opacity: 0.6;
     }
 
-    li.half {
-      width: 49%;
-      margin-left: 2%;
-      float: left;
-      clear: none;
+    &:after {
+      content: '<h1/>';
+      position: absolute;
+      left: -10px;
+      bottom: -20px;
+      font-family: 'La Belle Aurore', cursive;
+      font-size: 18px;
+      line-height: 18px;
+      color: #00ff7f;
+      opacity: 0.6;
+      animation: contactTagFade 1s 1.7s backwards;
+    }
+  }
 
-      &:first-child {
-        margin-left: 0;
+  /* ---------- Texte ---------- */
+  .contact-intro {
+    grid-area: intro;
+    min-width: 0;
+
+    p {
+      margin: 0;
+      max-width: 100%;
+      color: #fff;
+      font-family: sans-serif;
+      font-size: clamp(13px, 1.1vw, 15px);
+      font-weight: 300;
+      line-height: 1.6;
+      overflow-wrap: break-word;
+    }
+  }
+
+  /* ---------- Formulaire ---------- */
+  .contact-form {
+    grid-area: form;
+    width: 100%;
+    min-width: 0;
+    margin-top: 20px;
+
+    ul {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px 2%;
+      margin: 0;
+      padding: 0;
+
+      li {
+        position: relative;
+        display: block;
+        grid-column: 1 / -1; // pleine largeur par défaut
+        min-width: 0;
+        margin: 0;
+        padding: 0;
+        overflow: hidden;
+        list-style: none;
+        border-radius: 0.5rem;
+        opacity: 0;
+        animation: contactFadeInUp 2s 2s;
+        animation-fill-mode: forwards;
+
+        &.half {
+          grid-column: auto; // 2 champs côte à côte
+        }
+
+        &.form-actions {
+          display: flex;
+          justify-content: flex-end;
+          overflow: visible;
+        }
+      }
+    }
+
+    input[type='text'],
+    input[type='email'] {
+      display: block;
+      width: 100%;
+      height: 50px;
+      padding: 0 20px;
+      box-sizing: border-box;
+      color: #fff;
+      font-size: 16px; // 16px minimum : évite le zoom automatique sur iPhone
+      background: #353535;
+      border: 0;
+    }
+
+    textarea {
+      display: block;
+      width: 100%;
+      min-height: 150px;
+      padding: 20px;
+      box-sizing: border-box;
+      color: #fff;
+      font-size: 16px;
+      background: #353535;
+      border: 0;
+      resize: vertical;
+    }
+
+    .flat-button {
+      float: none;
+      min-width: 110px;
+      min-height: 34px;
+      margin: 0;
+      padding: 8px 10px;
+      color: #ff4500;
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-align: center;
+      text-decoration: none;
+      text-transform: uppercase;
+      background: transparent;
+      border: 1px solid #ff4500;
+      border-radius: 4px;
+
+      &:hover:not(:disabled) {
+        cursor: pointer;
+        color: #000;
+        background-color: #ff4500;
+      }
+
+      &:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
       }
     }
   }
 
-  input[type='text'],
-  input[type='email'] {
-    width: 100%;
-    border: 0;
-    background: #353535;
-    height: 50px;
-    font-size: 16px;
-    color: #fff;
-    padding: 0 20px;
-    box-sizing: border-box;
-  }
+  /* ---------- Carte ---------- */
+  .map-wrap {
+    grid-area: map;
+    position: relative;
+    align-self: center;
+    min-width: 0;
+    height: 82%;
+    min-height: 380px;
+    background: rgba(8, 253, 216, 0.1);
 
-  textarea {
-    width: 100%;
-    border: 0;
-    background: #353535;
-    height: 50px;
-    font-size: 16px;
-    color: #fff;
-    padding: 20px;
-    box-sizing: border-box;
-    min-height: 150px;
-  }
+    .leaflet-container {
+      position: relative;
+      z-index: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      animation: contactMapIn 1s 1.2s;
+      animation-fill-mode: forwards;
+    }
 
-  .flat-button {
-    color: #ff4500;
-    font-size: 11px;
-    letter-spacing: 3px;
-    text-decoration: none;
-    padding: 8px 10px;
-    border: 1px solid #ff4500;
-    float: left;
-    border-radius: 4px;
-    background: 0 0;
-    text-transform: uppercase;
-    float: right;
-    text-align: center;
-    margin-right: 10px;
-
-    &:hover {
-      cursor: pointer;
-      background-color: #ff4500;
-      color: #000;
+    .info-map {
+      position: absolute;
+      top: 2%;
+      left: 6%;
+      z-index: 2;
+      box-sizing: border-box;
+      width: 38%;
+      min-width: 210px;
+      max-width: 290px;
+      padding: 14px 16px;
+      color: #fff;
+      font-family: 'Helvetica', sans-serif;
+      font-size: clamp(13px, 1.1vw, 17px);
+      font-weight: 300;
+      line-height: 1.5;
+      overflow-wrap: anywhere;
+      background: #000;
+      border-radius: 0.5rem;
+      opacity: 0;
+      animation: contactTagFade 1s 1.5s;
+      animation-fill-mode: forwards;
     }
   }
 }
 
-.map-wrap {
-  position: relative;
-  background: rgba(8, 253, 216, 0.1);
-  float: right;
-  width: 53%;
-  height: 115%;
-  margin-top: -3%;
+/* =====================================================
+   TABLETTE + MOBILE (≤ 1024px)
+   1 colonne : titre → texte → formulaire → carte
+   ===================================================== */
+@media screen and (max-width: 1024px) {
+  .container.contact-page {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto auto auto;
+    grid-template-areas:
+      'title'
+      'intro'
+      'form'
+      'map';
+    align-content: start;
+    align-items: start;
+    row-gap: 10px;
+    padding: 90px 8% 90px calc(60px + 6%);
+
+    .contact-title {
+      margin: 0 0 10px;
+      font-size: clamp(22px, 7vw, 52px);
+
+      &:before,
+      &:after {
+        left: 0;
+      }
+    }
+
+    .contact-intro p {
+      font-size: clamp(13px, 2.4vw, 16px);
+      line-height: 1.65;
+    }
+
+    .contact-form {
+      margin-top: 10px;
+    }
+
+    /* La carte passe sous le formulaire : le bloc d'adresse est placé
+       au-dessus de la carte au lieu de la recouvrir */
+    .map-wrap {
+      display: flex;
+      flex-direction: column;
+      align-self: start;
+      height: auto;
+      min-height: 0;
+      margin-top: 10px;
+      background: transparent;
+
+      .info-map {
+        position: static;
+        width: 100%;
+        max-width: none;
+        min-width: 0;
+        margin-bottom: 10px;
+        font-size: clamp(13px, 2.4vw, 16px);
+      }
+
+      .leaflet-container {
+        flex: 0 0 auto;
+        width: 100%;
+        height: 380px;
+      }
+    }
+  }
 }
 
-.leaflet-container {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  opacity: 0;
-  animation: backInRight 1s 1.2s;
-  animation-fill-mode: forwards;
+/* =====================================================
+   MOBILE (≤ 768px) : sidebar devenue barre du bas
+   ===================================================== */
+@media screen and (max-width: 768px) {
+  .container.contact-page {
+    padding: 70px 6% 110px; // 110px = place pour la barre du bas
+
+    .map-wrap .leaflet-container {
+      height: 340px;
+    }
+  }
 }
 
-.info-map {
-  position: absolute;
-  background: #000;
-  top: 2%;
-  left: 6%;
-  z-index: 1;
-  width: 30%;
-  padding: 3%;
-  color: #fff;
-  font-family: 'Helvetica';
-  font-size: 17px;
-  font-weight: 300;
-  opacity: 0;
-  border-radius: 0.5rem;
-  animation: fadeIn 1s 1.5s;
-  animation-fill-mode: forwards;
+/* =====================================================
+   PETITS TÉLÉPHONES (≤ 480px) : champs empilés
+   ===================================================== */
+@media screen and (max-width: 480px) {
+  .container.contact-page {
+    padding: 60px 5% 110px;
 
-  span {
-    font-size: 16px;
+    .contact-form ul li.half {
+      grid-column: 1 / -1;
+    }
 
-    span {
-      color: #ffd700;
+    .map-wrap .leaflet-container {
+      height: 300px;
     }
   }
 }

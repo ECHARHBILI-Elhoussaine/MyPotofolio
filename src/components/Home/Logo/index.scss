@@ -1,40 +1,28 @@
 // ============ RÉGLAGES ============
-// Position : décalé vers la gauche et centré verticalement.
-//   --logo-right : distance au bord droit (plus grand = plus à gauche)
-//   --logo-width : taille du logo
+// Le logo remplit la largeur de son conteneur (colonne de droite sur desktop,
+// pleine largeur sous le texte sur tablette / mobile), avec une taille maximale.
+//   --logo-max   : taille maximale du logo
 //   --logo-delay : attendre avant de lancer l'animation (ex. 1s)
 // Couleurs :
 //   fond sombre : --logo-ink: #faf6ea;   fond clair : --logo-ink: #0a4d36;
 .logo-container {
-  --logo-right: 15%;
-  --logo-width: min(46vw, 620px);
+  --logo-max: 500px;
   --logo-delay: 0s;
   --logo-ink: #faf6ea; // lettres « lho »
   --logo-shadow: #e2b24a; // prolongement de la spirale (or pâle)
 
-  position: absolute;
-  top: 30%;
-  right: var(--logo-right);
-  transform: translateY(-50%);
-  width: var(--logo-width);
+  position: relative;
+  width: 100%;
+  max-width: var(--logo-max);
+  margin: 0 auto;
   z-index: 0;
   cursor: pointer;
   user-select: none;
 }
 
-// petits écrans : logo centré
-@media (max-width: 1100px) {
-  .logo-container {
-    right: auto;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    width: min(86vw, 520px);
-  }
-}
-
 .logo-container .elho-logo {
   display: block;
-  width: 115%;
+  width: 100%;
   height: auto;
   overflow: visible;
 }

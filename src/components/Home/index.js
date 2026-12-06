@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from 'react'
 
 import Loader from 'react-loaders'
@@ -8,7 +7,6 @@ import Logo from './Logo'
 import AnimatedLetters from '../AnimatedLetters'
 
 import './index.scss'
-
 
 const Home = () => {
   const [letterClass, setLetterClass] = useState('text-animate')
@@ -28,7 +26,8 @@ const Home = () => {
   return (
     <>
       <div className="container home-page">
-        <div className="text-zone">
+        {/* 1) Texte */}
+        <div className="home-text">
           <h1>
             <span className={letterClass}>B</span>
             <span className={`${letterClass} _12`}>onjour,</span>
@@ -52,7 +51,7 @@ const Home = () => {
             />
 
             <br />
-
+          
             <AnimatedLetters
               letterClass={letterClass}
               strArray={interestArray}
@@ -61,9 +60,8 @@ const Home = () => {
           </h1>
 
           <h2>
-          
-            Ingénieur Logiciel Junior | Développeur Full Stack Java | Salesforce Consultant
-
+            Ingénieur Logiciel Junior | Développeur Full Stack Java |
+            Salesforce Consultant
           </h2>
 
           <div className="home-buttons">
@@ -82,7 +80,10 @@ const Home = () => {
           </div>
         </div>
 
-        <Logo />
+        {/* 2) Logo : à droite sur desktop, en dessous sur tablette / mobile */}
+        <div className="logo-section">
+          <Logo />
+        </div>
       </div>
 
       <Loader type="pacman" />

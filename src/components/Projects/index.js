@@ -146,8 +146,9 @@ const rapportjee = '/rapports/projets/jee.pdf'
 const presentationandroid = '/presentation/projets/android.pdf'
 const presentationdijkstra = '/presentation/projets/dijkstra.pdf'
 
-const demoandroid = '/demo/projets/android.mp4'
-const demojee = '/demo/projets/jee.mp4'
+const demojee = 'https://drive.google.com/file/d/1Fy8fe6QWBJKtJEy59f9OlGUAvkjoNvUY/view?usp=sharing'
+const demoandroid = 'https://drive.google.com/file/d/1oAKNMYwd9oHhPEXwC8CFTUY1PKNuBgwS/view?usp=sharing'
+
 
 // ============================================
 // PROJETS ACADÉMIQUES
@@ -817,24 +818,20 @@ const Projects = () => {
   return (
     <>
       <div className="container projects-page parcours-page">
-        <div className="text-zone">
-          <h1>
-            &nbsp;&nbsp;
-            <AnimatedLetters
-              letterClass={letterClass}
-              strArray={pageArray}
-              idx={15}
-            />
-          </h1>
+        <h1 className="parcours-title">
+          &nbsp;&nbsp;&nbsp;<AnimatedLetters
+            letterClass={letterClass}
+            strArray={pageArray}
+            idx={15}
+          />
+        </h1>
 
+        <div className="parcours-intro">
           <p>
-            &nbsp;&nbsp;&nbsp; Découvrez mon parcours académique, mes projets universitaires,
-            <br />
-            mes certifications et mes engagements associatifs. Un parcours
-            <br />
-            construit autour du développement informatique, de la digitalisation,
-            <br />
-            de l’intelligence artificielle et du partage de connaissances.
+            Découvrez mon parcours académique, mes projets universitaires, mes
+            certifications et mes engagements associatifs. Un parcours construit
+            autour du développement informatique, de la digitalisation, de
+            l’intelligence artificielle et du partage de connaissances.
           </p>
 
           <div className="parcours-summary">

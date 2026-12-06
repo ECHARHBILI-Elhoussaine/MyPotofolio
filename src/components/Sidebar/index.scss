@@ -146,3 +146,118 @@
 .random {
   color: #b9b9b9;
 }
+
+/* =====================================================
+   TABLETTE (≤ 1024px) : barre plus fine, hauteur libre
+   ===================================================== */
+@media screen and (max-width: 1024px) and (min-width: 769px) {
+  .nav-bar {
+    min-height: 0;
+
+    nav {
+      margin-top: -105px;
+    }
+  }
+}
+
+/* =====================================================
+   MOBILE (≤ 768px) : barre de navigation en bas
+   ===================================================== */
+@media screen and (max-width: 768px) {
+  .nav-bar {
+    position: fixed;
+    top: auto;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 60px;
+    min-height: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-bottom: env(safe-area-inset-bottom);
+    box-sizing: content-box;
+    border-top: 1px solid rgba(255, 215, 0, 0.18);
+    box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.45);
+
+    // petit logo : en haut à gauche de l'écran
+    .logo {
+      position: fixed;
+      top: 8px;
+      left: 10px;
+      padding: 0;
+      z-index: 10;
+
+      img {
+        margin: 0;
+        width: 32px;
+
+        &.sub-logo {
+          display: none;
+        }
+      }
+    }
+
+    // les 6 icônes réparties sur toute la largeur
+    nav {
+      position: static;
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      height: 60px;
+      margin-top: 0;
+      width: 100%;
+      max-width: 520px;
+
+      a {
+        flex: 1;
+        height: 60px;
+        line-height: 60px;
+        font-size: 20px;
+
+        // pas de libellés ni d'effet de disparition sur écran tactile
+        &:after {
+          display: none;
+        }
+
+        &:hover svg {
+          opacity: 1;
+        }
+
+        &.active:before {
+          content: '';
+          position: absolute;
+          top: 0;
+          left: 25%;
+          right: 25%;
+          height: 2px;
+          background: #ffd700;
+          border-radius: 0 0 4px 4px;
+        }
+      }
+    }
+
+    // réseaux sociaux : pastille en haut à droite
+    ul {
+      position: fixed;
+      top: 10px;
+      right: 10px;
+      bottom: auto;
+      width: auto;
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      padding: 0 8px;
+      background: rgba(24, 24, 24, 0.9);
+      border-radius: 20px;
+      z-index: 10;
+
+      li a {
+        padding: 8px 6px;
+        font-size: 16px;
+        line-height: 16px;
+      }
+    }
+  }
+}

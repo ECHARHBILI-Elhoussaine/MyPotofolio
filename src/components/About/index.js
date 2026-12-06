@@ -11,7 +11,7 @@ import {
   faReact,
   faSalesforce,
 } from '@fortawesome/free-brands-svg-icons'
-import { faLeaf } from "@fortawesome/free-solid-svg-icons";
+import { faLeaf } from '@fortawesome/free-solid-svg-icons'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import Loader from 'react-loaders'
 
@@ -33,40 +33,17 @@ const About = () => {
   return (
     <>
       <div className="container about-page">
-        <div className="text-zone">
-          <h1>
-            &nbsp;&nbsp;<AnimatedLetters
-              letterClass={letterClass}
-              strArray={aboutArray}
-              idx={15}
-            />
-          </h1>
+        {/* 1) Titre */}
+        <h1 className="about-title">
+          &nbsp;&nbsp;&nbsp;<AnimatedLetters
+            letterClass={letterClass}
+            strArray={aboutArray}
+            idx={15}
+          />
+        </h1>
 
-            <p>
-              &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Je suis Ingénieur d’État en Génie Informatique diplômé de l’ENSA Oujda,
-              spécialisé dans le développement Full Stack, l’intelligence artificielle
-              et l’automatisation des processus métiers. À travers mes expériences
-              professionnelles chez Bouygues IT Construction, JESA, Novelis, l’AREFO, Devosoft et Managem,
-              j’ai contribué à la conception et au développement de solutions digitales,
-              d’applications intelligentes et de workflows automatisés, en utilisant
-              des technologies telles que Java, Spring Boot, React.js, Salesforce
-              et les API d’intelligence artificielle.
-            </p>
-
-            <p>
-              &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Passionné par l’innovation technologique et la résolution de problématiques
-              concrètes, j’aime concevoir des solutions qui simplifient les processus,
-              optimisent les activités métiers et transforment les données en informations
-              exploitables. Du développement d’applications web évolutives à l’intégration
-              de l’IA générative et à l’exploration de l’automatisation intelligente,
-              je suis constamment motivé par l’apprentissage, l’innovation et la création
-              de solutions à forte valeur ajoutée.
-            </p>
-
-        </div>
-
-        
-        <div className="stage-cube-cont">
+        {/* 2) Cube */}
+        <div className="about-cube">
           <div className="cubespinner">
             <div className="face1">
               <FontAwesomeIcon icon={faJava} color="#1e5d76" />
@@ -94,6 +71,31 @@ const About = () => {
           </div>
         </div>
 
+        {/* 3) Texte */}
+        <div className="about-text">
+          <p>
+            Je suis Ingénieur d’État en Génie Informatique diplômé de l’ENSA
+            Oujda, spécialisé dans le développement Full Stack, l’intelligence
+            artificielle et l’automatisation des processus métiers. À travers
+            mes expériences professionnelles chez Bouygues IT Construction,
+            JESA, Novelis, l’AREFO, Devosoft et Managem, j’ai contribué à la
+            conception et au développement de solutions digitales,
+            d’applications intelligentes et de workflows automatisés, en
+            utilisant des technologies telles que Java, Spring Boot, React.js,
+            Salesforce et les API d’intelligence artificielle.
+          </p>
+
+          <p>
+            Passionné par l’innovation technologique et la résolution de
+            problématiques concrètes, j’aime concevoir des solutions qui
+            simplifient les processus, optimisent les activités métiers et
+            transforment les données en informations exploitables. Du
+            développement d’applications web évolutives à l’intégration de l’IA
+            générative et à l’exploration de l’automatisation intelligente, je
+            suis constamment motivé par l’apprentissage, l’innovation et la
+            création de solutions à forte valeur ajoutée.
+          </p>
+        </div>
       </div>
       <Loader type="pacman" />
     </>

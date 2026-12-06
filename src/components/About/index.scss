@@ -1,35 +1,187 @@
-.stage-cube-cont {
-  width: 50%;
+/* =====================================================
+   PAGE « À PROPOS » : index.scss
+   Desktop  (> 1024px) : titre + texte à gauche, cube à droite
+   Tablette / mobile (≤ 1024px) : une colonne
+        1. titre   2. cube (centré)   3. texte (pleine largeur)
+   Mobile (≤ 768px)  : sidebar devenue barre du bas
+   Petit mobile (≤ 480px) : cube réduit
+   ===================================================== */
+
+@keyframes aboutFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes aboutPulse {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes spincube {
+  from,
+  to {
+    transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  16% {
+    transform: rotateY(-90deg);
+  }
+  33% {
+    transform: rotateY(-90deg) rotateZ(90deg);
+  }
+  50% {
+    transform: rotateY(-180deg) rotateZ(90deg);
+  }
+  66% {
+    transform: rotateY(-270deg) rotateX(90deg);
+  }
+  83% {
+    transform: rotateX(90deg);
+  }
+}
+
+/* =====================================================
+   DESKTOP (> 1024px)
+   ===================================================== */
+.container.about-page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-areas:
+    'title cube'
+    'text  cube';
+  grid-template-rows: auto auto;
+  align-content: center;
+  align-items: center;
+  column-gap: 4%;
+
+  width: 100%;
   height: 100%;
-  top: 0;
-  padding-top: 18%;
-  margin-left: 0;
-  position: absolute;
-  right: 0;
-  overflow: hidden;
+  max-height: 100%;
+  box-sizing: border-box;
+  padding: 0 5% 0 calc(60px + 6%); // 60px = largeur de la sidebar
+  overflow-x: hidden;
+  overflow-y: auto;
+
+  /* ---------- Titre ---------- */
+  .about-title {
+    grid-area: title;
+    align-self: end;
+    position: relative;
+    margin: 0 0 30px;
+    font-family: 'Coolvetica', sans-serif;
+    font-size: 53px;
+    font-weight: 400;
+    line-height: 1.15;
+    color: #00ff7f;
+;
+    white-space: nowrap;
+
+    &:before {
+      content: '<h1>';
+      position: absolute;
+      left: -10px;
+      margin-top: -10px;
+      font-family: 'La Belle Aurore', cursive;
+      font-size: 18px;
+      line-height: 18px;
+      color: #00ff7f;
+;
+      opacity: 0.6;
+    }
+
+    &:after {
+      content: '<h1/>';
+      position: absolute;
+      left: -10px;
+      bottom: -20px;
+      font-family: 'La Belle Aurore', cursive;
+      font-size: 18px;
+      line-height: 18px;
+      color: #00ff7f;
+      opacity: 0.6;
+      animation: aboutFadeIn 1s 1.7s backwards;
+    }
+  }
+
+  /* ---------- Texte ---------- */
+  .about-text {
+    grid-area: text;
+    align-self: start;
+    width: 100%;
+    min-width: 0;
+
+    p {
+      margin: 0 0 20px;
+      width: 100%;
+      max-width: 100%;
+      box-sizing: border-box;
+      font-family: sans-serif;
+      font-size: 14px;
+      font-weight: 300;
+      line-height: 1.6;
+      text-indent: 2em;
+      color: #fff;
+      overflow-wrap: break-word;
+      animation: aboutPulse 1s;
+      animation-fill-mode: both;
+
+      &:nth-of-type(1) {
+        animation-delay: 1.1s;
+      }
+      &:nth-of-type(2) {
+        animation-delay: 1.2s;
+      }
+    }
+  }
+
+  /* ---------- Cube ---------- */
+  .about-cube {
+    grid-area: cube;
+    align-self: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    min-height: 320px;
+    overflow: visible;
+  }
 }
 
 .cubespinner {
+  position: relative;
+  flex: 0 0 auto;
+  width: 200px;
+  height: 200px;
+  transform-style: preserve-3d;
+  transform-origin: 100px 100px 0;
   animation-name: spincube;
   animation-timing-function: ease-in-out;
   animation-iteration-count: infinite;
   animation-duration: 12s;
-  transform-style: preserve-3d;
-  transform-origin: 100px 100px 0;
-  margin-left: calc(50% - 100px);
 
   div {
     position: absolute;
+    top: 0;
+    left: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
     width: 200px;
     height: 200px;
     border: 1px solid #ccc;
     background: rgba(255, 255, 255, 0.4);
+    box-shadow: 0 0 20px 0 lightyellow;
     text-align: center;
     font-size: 100px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    box-shadow: 0 0 20px 0px lightyellow;
   }
 
   .face1 {
@@ -58,24 +210,82 @@
   }
 }
 
-@keyframes spincube {
-  from,
-  to {
-    transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+/* =====================================================
+   TABLETTE + MOBILE (≤ 1024px)
+   1 colonne : titre → cube → texte
+   ===================================================== */
+@media screen and (max-width: 1024px) {
+  .container.about-page {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      'title'
+      'cube'
+      'text';
+    grid-template-rows: auto auto auto;
+    align-content: start;
+    align-items: start;
+    row-gap: 10px;
+    padding: 90px 8% 90px calc(60px + 6%);
+
+    .about-title {
+      align-self: start;
+      margin: 0 0 10px;
+      font-size: clamp(22px, 7vw, 52px);
+
+      &:before,
+      &:after {
+        left: 0;
+      }
+    }
+
+    .about-cube {
+      align-self: center;
+      justify-self: center;
+      width: 100%;
+      min-height: 0;
+      height: 300px;
+    }
+
+    .about-text {
+      align-self: start;
+
+      p {
+        font-size: clamp(13px, 2.4vw, 16px);
+        line-height: 1.65;
+        text-align: left;
+        hyphens: auto;
+      }
+    }
   }
-  16% {
-    transform: rotateY(-90deg);
+}
+
+/* =====================================================
+   MOBILE (≤ 768px) : sidebar devenue barre du bas
+   ===================================================== */
+@media screen and (max-width: 768px) {
+  .container.about-page {
+    padding: 70px 7% 110px; // 110px = place pour la barre du bas
+
+    .about-cube {
+      height: 280px;
+    }
   }
-  33% {
-    transform: rotateY(-90deg) rotateZ(90deg);
-  }
-  50% {
-    transform: rotateY(-180deg) rotateZ(90deg);
-  }
-  66% {
-    transform: rotateY(-270deg) rotateX(90deg);
-  }
-  83% {
-    transform: rotateX(90deg);
+}
+
+/* =====================================================
+   PETITS TÉLÉPHONES (≤ 480px) : cube réduit
+   Le scale est appliqué au conteneur du cube, pas au cube,
+   car l'animation spincube utilise déjà « transform ».
+   ===================================================== */
+@media screen and (max-width: 480px) {
+  .container.about-page {
+    padding: 60px 6% 110px;
+
+    .about-cube {
+      height: 260px;
+      transform: scale(0.8);
+      transform-origin: center center;
+      margin: -25px 0;
+    }
   }
 }

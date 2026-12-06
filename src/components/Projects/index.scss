@@ -1,1031 +1,1122 @@
+/* =====================================================
+   PAGE « PARCOURS ACADÉMIQUE » : index.scss
+   Desktop  (> 1024px)  : titre + texte à gauche, contenu défilant à droite
+   Tablette / mobile (≤ 1024px) : une colonne, l'un après l'autre
+        1. titre   2. texte (+ résumé)   3. contenu (en bas)
+   ===================================================== */
 
-.projects-page {
-    .text-zone {
-        p {
-            margin-bottom: 20px;
-            color: #fff;
-            font-size: 17px;
-            font-family: sans-serif;
-            font-weight: 300;
-            line-height: 1.6;
-            max-width: 100%;
-        }
-    }
+@keyframes parcoursTagFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
-/* ==============================
-   INTRODUCTION / RÉSUMÉ
-================================ */
-
-.parcours-summary {
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-    margin-top: 30px;
-
-    .summary-item {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        color: #ddd;
-        font-size: 14px;
-        font-family: 'Helvetica Neue', sans-serif;
-
-        svg {
-            color: #00ff7f;
-            font-size: 17px;
-            width: 20px;
-        }
-    }
-}
-
-/* ==============================
-   CONTENEUR PRINCIPAL
-================================ */
-
-.parcours-container {
-    position: absolute;
-    right: 5%;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 52%;
-    height: 82%;
-    overflow-y: auto;
-    padding: 10px 20px 25px 10px;
-    box-sizing: border-box;
-
-    &::-webkit-scrollbar {
-        width: 7px;
-    }
-
-    &::-webkit-scrollbar-track {
-        background: rgba(255, 255, 255, 0.08);
-        border-radius: 5px;
-    }
-
-    &::-webkit-scrollbar-thumb {
-        background: #00ff7f;
-        border-radius: 5px;
-
-        &:hover {
-            background: #00cc66;
-        }
-    }
-}
-
-/* ==============================
-   SECTIONS
-================================ */
-
-.parcours-section {
-    margin-bottom: 45px;
-    animation: parcoursFadeIn 0.6s ease-out both;
-
-    .section-title {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        color: #00ff7f;
-        font-family: 'Coolvetica', sans-serif;
-        font-size: 24px;
-        font-weight: 500;
-        margin: 0 0 22px;
-        padding-bottom: 13px;
-        border-bottom: 1px solid rgba(0, 255, 127, 0.25);
-
-        svg {
-            font-size: 20px;
-        }
-    }
-
-    .section-intro {
-        color: #bbb;
-        font-size: 14px;
-        font-family: 'Helvetica Neue', sans-serif;
-        line-height: 1.6;
-        margin-bottom: 20px;
-    }
-}
-
-/* ==============================
-   FORMATION / TIMELINE
-================================ */
-
-.education-timeline {
-    position: relative;
-    padding-left: 27px;
-
-    &::before {
-        content: '';
-        position: absolute;
-        left: 12px;
-        top: 15px;
-        bottom: 20px;
-        width: 2px;
-        background: rgba(0, 255, 127, 0.35);
-    }
-}
-
-.education-card {
-    position: relative;
-    margin-bottom: 22px;
-    padding: 20px;
-    background: rgba(0, 255, 127, 0.045);
-    border: 1px solid rgba(0, 255, 127, 0.2);
-    border-radius: 12px;
-    transition: all 0.3s ease;
-
-    &:hover {
-        background: rgba(0, 255, 127, 0.09);
-        border-color: rgba(0, 255, 127, 0.5);
-        transform: translateX(4px);
-    }
-
-    .timeline-marker {
-        position: absolute;
-        left: -39px;
-        top: 20px;
-        width: 25px;
-        height: 25px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        color: #000;
-        background: #00ff7f;
-        border-radius: 50%;
-        font-size: 12px;
-        box-shadow: 0 0 12px rgba(0, 255, 127, 0.3);
-    }
-}
-
-.education-meta {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-bottom: 12px;
-
-    .education-date {
-        color: #00ff7f;
-        font-size: 12px;
-        font-weight: 600;
-    }
-
-    .education-location {
-        color: #999;
-        font-size: 12px;
-    }
-}
-
-.education-content {
-    h3 {
-        color: #fff;
-        font-family: 'Helvetica Neue', sans-serif;
-        font-size: 17px;
-        font-weight: 600;
-        line-height: 1.4;
-        margin: 0 0 7px;
-    }
-
-    h4 {
-        color: #00ff7f;
-        font-family: 'Helvetica Neue', sans-serif;
-        font-size: 13px;
-        font-weight: 500;
-        margin: 0 0 12px;
-    }
-
-    p {
-        color: #bbb;
-        font-family: 'Helvetica Neue', sans-serif;
-        font-size: 13px;
-        line-height: 1.6;
-        margin: 0 0 15px;
-    }
-}
-
-.document-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    color: #00ff7f;
-    text-decoration: none;
-    font-size: 12px;
-    font-weight: 600;
-    transition: color 0.3s ease;
-
-    &:hover {
-        color: #fff;
-    }
-}
-
-.program-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    color: #00ff7f;
-    text-decoration: none;
-    font-size: 12px;
-    font-weight: 600;
-    transition: color 0.3s ease;
-
-    &:hover {
-        color: #fff;
-    }
-}
-
-
-/* ==============================
-   PROJETS ACADÉMIQUES
-================================ */
-
-.academic-projects {
-    display: flex;
-    flex-direction: column;
-    gap: 18px;
-}
-
-.academic-project-card {
-    padding: 21px;
-    background: rgba(0, 255, 127, 0.045);
-    border: 1px solid rgba(0, 255, 127, 0.2);
-    border-radius: 13px;
-    transition: all 0.3s ease;
-    animation: parcoursFadeIn 0.5s ease both;
-
-    &:hover {
-        background: rgba(0, 255, 127, 0.09);
-        border-color: rgba(0, 255, 127, 0.45);
-        transform: translateY(-3px);
-        box-shadow: 0 12px 25px rgba(0, 255, 127, 0.09);
-    }
-
-    h3 {
-        color: #fff;
-        font-family: 'Coolvetica', sans-serif;
-        font-size: 19px;
-        font-weight: 500;
-        line-height: 1.4;
-        margin: 15px 0 10px;
-    }
-
-    .project-description {
-        color: #bbb;
-        font-family: 'Helvetica Neue', sans-serif;
-        font-size: 13px;
-        line-height: 1.6;
-        margin-bottom: 17px;
-    }
-}
-
-.academic-project-top {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 9px;
-
-    .project-number {
-        color: #00ff7f;
-        font-size: 13px;
-        font-weight: 700;
-        letter-spacing: 1px;
-    }
-
-    .project-category,
-    .project-year {
-        padding: 5px 10px;
-        border-radius: 15px;
-        font-size: 10px;
-        font-weight: 600;
-    }
-
-    .project-category {
-        color: #00ff7f;
-        background: rgba(0, 255, 127, 0.12);
-        border: 1px solid rgba(0, 255, 127, 0.2);
-    }
-
-    .project-year {
-        color: #ccc;
-        background: rgba(255, 255, 255, 0.08);
-    }
-}
-
-.project-achievements {
-    margin-bottom: 17px;
-
-    h4 {
-        color: #fff;
-        font-family: 'Helvetica Neue', sans-serif;
-        font-size: 13px;
-        margin: 0 0 10px;
-    }
-
-    ul {
-        list-style: none;
-        padding: 0;
-        margin: 0;
-
-        li {
-            position: relative;
-            padding-left: 16px;
-            margin-bottom: 7px;
-            color: #bbb;
-            font-size: 12px;
-            line-height: 1.5;
-
-            &::before {
-                content: '›';
-                position: absolute;
-                left: 0;
-                color: #00ff7f;
-                font-size: 18px;
-                top: -3px;
-            }
-        }
-    }
-}
-
-.project-technologies {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 7px;
-
-    span {
-        padding: 5px 10px;
-        color: #ddd;
-        background: rgba(255, 255, 255, 0.07);
-        border: 1px solid rgba(255, 255, 255, 0.13);
-        border-radius: 15px;
-        font-size: 10px;
-        font-family: 'Helvetica Neue', sans-serif;
-    }
-}
-
-/* ==============================
-   CERTIFICATIONS - CAROUSEL
-================================ */
-
-.certifications-carousel {
-    display: flex;
-    gap: 16px;
-    overflow-x: auto;
-    overflow-y: hidden;
-    padding: 5px 2px 18px;
-    scroll-snap-type: x mandatory;
-    scroll-behavior: smooth;
-
-    &::-webkit-scrollbar {
-        height: 6px;
-    }
-
-    &::-webkit-scrollbar-track {
-        background: rgba(255, 255, 255, 0.08);
-        border-radius: 5px;
-    }
-
-    &::-webkit-scrollbar-thumb {
-        background: #00ff7f;
-        border-radius: 5px;
-    }
-}
-
-.certification-card {
-    flex: 0 0 235px;
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-    color: inherit;
-    text-decoration: none;
-    background: rgba(0, 255, 127, 0.05);
-    border: 1px solid rgba(0, 255, 127, 0.2);
-    border-radius: 12px;
-    scroll-snap-align: start;
-    transition: all 0.3s ease;
-
-    &:hover {
-        transform: translateY(-4px);
-        border-color: #00ff7f;
-        background: rgba(0, 255, 127, 0.1);
-
-        .certification-image img {
-            transform: scale(1.04);
-        }
-    }
-}
-
-.certification-image {
-    height: 125px;
-    padding: 10px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    overflow: hidden;
-    background: rgba(255, 255, 255, 0.95);
-
-    img {
-        width: 100%;
-        height: 100%;
-        object-fit: contain;
-        transition: transform 0.3s ease;
-    }
-}
-
-.certification-info {
-    padding: 14px;
-
-    .certification-provider {
-        color: #00ff7f;
-        font-size: 11px;
-        font-weight: 700;
-        text-transform: uppercase;
-        letter-spacing: 1px;
-    }
-
-    h3 {
-        color: #fff;
-        font-size: 14px;
-        font-weight: 600;
-        margin: 8px 0 4px;
-        font-family: 'Helvetica Neue', sans-serif;
-    }
-
-    p {
-        color: #999;
-        font-size: 11px;
-        margin: 0 0 12px;
-    }
-
-    .certification-view {
-        display: inline-flex;
-        align-items: center;
-        gap: 7px;
-        color: #00ff7f;
-        font-size: 11px;
-        font-weight: 600;
-    }
-}
-
-
-/* ==============================
-   LANGUES - CARTES CRÉATIVES
-================================ */
-
-.languages-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 16px;
-}
-
-.language-card {
-    position: relative;
-    overflow: hidden;
-    padding: 20px;
-    background: linear-gradient(
-        135deg,
-        rgba(0, 255, 127, 0.09),
-        rgba(255, 255, 255, 0.025)
-    );
-    border: 1px solid rgba(0, 255, 127, 0.2);
-    border-radius: 14px;
-    transition: all 0.3s ease;
-
-    &::after {
-        content: '';
-        position: absolute;
-        width: 100px;
-        height: 100px;
-        right: -35px;
-        top: -40px;
-        border: 1px solid rgba(0, 255, 127, 0.12);
-        border-radius: 50%;
-        box-shadow:
-            0 0 0 12px rgba(0, 255, 127, 0.025),
-            0 0 0 25px rgba(0, 255, 127, 0.02);
-        pointer-events: none;
-    }
-
-    &:hover {
-        transform: translateY(-5px);
-        border-color: #00ff7f;
-        box-shadow: 0 12px 30px rgba(0, 255, 127, 0.1);
-        background: rgba(0, 255, 127, 0.1);
-    }
-}
-
-.language-card-top {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    position: relative;
-    z-index: 1;
-}
-
-.language-symbol {
-    width: 52px;
-    height: 52px;
-    flex-shrink: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #00ff7f;
-    background: rgba(0, 255, 127, 0.12);
-    border: 1px solid rgba(0, 255, 127, 0.35);
-    border-radius: 13px;
-    font-size: 23px;
-    font-weight: 700;
-    font-family: sans-serif;
-    transition: all 0.3s ease;
-
-    .language-card:hover & {
-        color: #000;
-        background: #00ff7f;
-        transform: rotate(-5deg);
-    }
-}
-
-.language-identity {
-    flex: 1;
-    min-width: 0;
-
-    h3 {
-        color: #fff;
-        font-size: 16px;
-        font-weight: 600;
-        margin: 0 0 6px;
-        font-family: 'Helvetica Neue', sans-serif;
-    }
-
-    span {
-        color: #999;
-        font-size: 10px;
-        text-transform: uppercase;
-        letter-spacing: 0.7px;
-    }
-}
-
-.language-level-badge {
-    flex-shrink: 0;
-    padding: 6px 9px;
-    color: #00ff7f;
-    background: rgba(0, 255, 127, 0.1);
-    border: 1px solid rgba(0, 255, 127, 0.3);
-    border-radius: 20px;
-    font-size: 11px;
-    font-weight: 700;
-}
-
-.language-card-footer {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 12px;
-    margin-top: 20px;
-    padding-top: 13px;
-    border-top: 1px solid rgba(255, 255, 255, 0.09);
-    position: relative;
-    z-index: 1;
-}
-
-.language-description {
-    color: #bbb;
-    font-size: 12px;
-    font-family: 'Helvetica Neue', sans-serif;
-}
-
-.language-document {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    color: #00ff7f;
-    text-decoration: none;
-    font-size: 11px;
-    font-weight: 600;
-    transition: color 0.3s ease;
-
-    &:hover {
-        color: #fff;
-    }
-}
-
-@media screen and (max-width: 900px) {
-    .languages-grid {
-        grid-template-columns: 1fr;
-    }
-}
-
-@media screen and (max-width: 520px) {
-    .language-card {
-        padding: 16px;
-    }
-
-    .language-card-top {
-        gap: 9px;
-    }
-
-    .language-symbol {
-        width: 44px;
-        height: 44px;
-    }
-
-    .language-level-badge {
-        font-size: 10px;
-    }
-}
-
-
-/* =========================================
-   ACTIVITÉS PARASCOLAIRES - CREATIVE GALLERY
-========================================= */
-
-.activities-gallery {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 22px;
-    margin-top: 25px;
-}
-
-.activity-card {
-    min-width: 0;
-    overflow: hidden;
-    background: linear-gradient(
-        145deg,
-        rgba(255, 255, 255, 0.055),
-        rgba(255, 255, 255, 0.015)
-    );
-    border: 1px solid rgba(0, 255, 127, 0.16);
-    border-radius: 13px;
-    transition: all 0.35s ease;
-
-    &:hover {
-        transform: translateY(-5px);
-        border-color: rgba(0, 255, 127, 0.6);
-        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
-    }
-}
-
-/* IMAGE SLIDESHOW */
-
-.activity-image {
-    position: relative;
-    height: 210px;
-    overflow: hidden;
-    background: #222;
-
-    > img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        display: block;
-        animation: galleryImageFade 0.6s ease;
-        transition: transform 0.5s ease;
-    }
-
-    &:hover > img {
-        transform: scale(1.05);
-    }
-
-    &::after {
-        content: '';
-        position: absolute;
-        inset: 45% 0 0;
-        background: linear-gradient(
-            to bottom,
-            transparent,
-            rgba(0, 0, 0, 0.65)
-        );
-        pointer-events: none;
-    }
+@keyframes parcoursFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 @keyframes galleryImageFade {
-    from {
-        opacity: 0.4;
+  from {
+    opacity: 0.4;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* =====================================================
+   DESKTOP (> 1024px)
+   Grille : [titre + texte] centrés verticalement à gauche,
+            [contenu défilant] à droite
+   ===================================================== */
+.container.projects-page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+  grid-template-rows: minmax(0, 1fr) auto auto minmax(0, 1fr);
+  grid-template-areas:
+    '.     content'
+    'title content'
+    'intro content'
+    '.     content';
+  column-gap: 4%;
+
+  width: 100%;
+  height: 100%;
+  max-height: 100%;
+  box-sizing: border-box;
+  padding: 0 4% 0 calc(60px + 6%); // 60px = largeur de la sidebar
+  overflow-x: hidden;
+  overflow-y: auto;
+
+  /* ---------- Titre ---------- */
+  .parcours-title {
+    grid-area: title;
+    position: relative;
+    margin: 0 0 30px;
+    font-family: 'Coolvetica', sans-serif;
+    font-size: clamp(30px, 3.6vw, 48px);
+    font-weight: 400;
+    line-height: 1.15;
+    color: #00ff7f;
+
+    &:before {
+      content: '<h1>';
+      position: absolute;
+      left: -10px;
+      margin-top: -10px;
+      font-family: 'La Belle Aurore', cursive;
+      font-size: 18px;
+      line-height: 18px;
+      color: #00ff7f;
+      opacity: 0.6;
     }
-    to {
-        opacity: 1;
+
+    &:after {
+      content: '<h1/>';
+      position: absolute;
+      left: -10px;
+      bottom: -20px;
+      font-family: 'La Belle Aurore', cursive;
+      font-size: 18px;
+      line-height: 18px;
+      color: #00ff7f;
+      opacity: 0.6;
+      animation: parcoursTagFade 1s 1.7s backwards;
     }
+  }
+
+  /* ---------- Texte d'introduction ---------- */
+  .parcours-intro {
+    grid-area: intro;
+    width: 100%;
+    min-width: 0;
+
+    > p {
+      margin: 0 0 20px;
+      max-width: 100%;
+      color: #fff;
+      font-family: sans-serif;
+      font-size: clamp(14px, 1.3vw, 17px);
+      font-weight: 300;
+      line-height: 1.6;
+      overflow-wrap: break-word;
+    }
+  }
+
+  /* ---------- Contenu défilant (scroll interne sur desktop) ---------- */
+  .parcours-container {
+    grid-area: content;
+    align-self: center;
+    min-width: 0;
+    height: 82%;
+    box-sizing: border-box;
+    padding: 10px 20px 25px 10px;
+    overflow-x: hidden;
+    overflow-y: auto;
+
+    &::-webkit-scrollbar {
+      width: 7px;
+    }
+
+    &::-webkit-scrollbar-track {
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 5px;
+    }
+
+    &::-webkit-scrollbar-thumb {
+      background: #00ff7f;
+      border-radius: 5px;
+
+      &:hover {
+        background: #00cc66;
+      }
+    }
+  }
+}
+
+/* =====================================================
+   RÉSUMÉ
+   ===================================================== */
+.parcours-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 30px;
+
+  .summary-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #ddd;
+    font-family: 'Helvetica Neue', sans-serif;
+    font-size: 14px;
+
+    svg {
+      width: 20px;
+      color: #00ff7f;
+      font-size: 17px;
+    }
+  }
+}
+
+/* =====================================================
+   SECTIONS
+   ===================================================== */
+.parcours-section {
+  margin-bottom: 45px;
+  animation: parcoursFadeIn 0.6s ease-out backwards;
+
+  .section-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0 0 22px;
+    padding-bottom: 13px;
+    color: #00ff7f;
+    font-family: 'Coolvetica', sans-serif;
+    font-size: 24px;
+    font-weight: 500;
+    border-bottom: 1px solid rgba(0, 255, 127, 0.25);
+
+    svg {
+      flex-shrink: 0;
+      font-size: 20px;
+    }
+  }
+
+  .section-intro {
+    margin-bottom: 20px;
+    color: #bbb;
+    font-family: 'Helvetica Neue', sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+}
+
+/* =====================================================
+   FORMATION / TIMELINE
+   ===================================================== */
+.education-timeline {
+  position: relative;
+  padding-left: 27px;
+
+  &::before {
+    content: '';
+    position: absolute;
+    left: 12px;
+    top: 15px;
+    bottom: 20px;
+    width: 2px;
+    background: rgba(0, 255, 127, 0.35);
+  }
+}
+
+.education-card {
+  position: relative;
+  margin-bottom: 22px;
+  padding: 20px;
+  background: rgba(0, 255, 127, 0.045);
+  border: 1px solid rgba(0, 255, 127, 0.2);
+  border-radius: 12px;
+  transition: all 0.3s ease;
+
+  &:hover {
+    background: rgba(0, 255, 127, 0.09);
+    border-color: rgba(0, 255, 127, 0.5);
+    transform: translateX(4px);
+  }
+
+  .timeline-marker {
+    position: absolute;
+    left: -39px;
+    top: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 25px;
+    height: 25px;
+    color: #000;
+    background: #00ff7f;
+    border-radius: 50%;
+    font-size: 12px;
+    box-shadow: 0 0 12px rgba(0, 255, 127, 0.3);
+  }
+}
+
+.education-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+
+  .education-date {
+    color: #00ff7f;
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  .education-location {
+    color: #999;
+    font-size: 12px;
+  }
+}
+
+.education-content {
+  min-width: 0;
+
+  h3 {
+    margin: 0 0 7px;
+    color: #fff;
+    font-family: 'Helvetica Neue', sans-serif;
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  h4 {
+    margin: 0 0 12px;
+    color: #00ff7f;
+    font-family: 'Helvetica Neue', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  p {
+    margin: 0 0 15px;
+    color: #bbb;
+    font-family: 'Helvetica Neue', sans-serif;
+    font-size: 13px;
+    line-height: 1.6;
+  }
+}
+
+/* Les deux liens (diplôme + programme) côte à côte, sans &nbsp; */
+.education-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+}
+
+.document-link,
+.program-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #00ff7f;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 600;
+  transition: color 0.3s ease;
+
+  &:hover {
+    color: #fff;
+  }
+}
+
+/* =====================================================
+   PROJETS ACADÉMIQUES
+   ===================================================== */
+.academic-projects {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.academic-project-card {
+  min-width: 0;
+  padding: 21px;
+  background: rgba(0, 255, 127, 0.045);
+  border: 1px solid rgba(0, 255, 127, 0.2);
+  border-radius: 13px;
+  transition: all 0.3s ease;
+  /* « backwards » : l'état final de l'animation n'écrase plus le :hover */
+  animation: parcoursFadeIn 0.5s ease backwards;
+
+  &:hover {
+    background: rgba(0, 255, 127, 0.09);
+    border-color: rgba(0, 255, 127, 0.45);
+    transform: translateY(-3px);
+    box-shadow: 0 12px 25px rgba(0, 255, 127, 0.09);
+  }
+
+  h3 {
+    margin: 15px 0 10px;
+    color: #fff;
+    font-family: 'Coolvetica', sans-serif;
+    font-size: 19px;
+    font-weight: 500;
+    line-height: 1.4;
+  }
+
+  .project-description {
+    margin-bottom: 17px;
+    color: #bbb;
+    font-family: 'Helvetica Neue', sans-serif;
+    font-size: 13px;
+    line-height: 1.6;
+  }
+}
+
+.academic-project-top {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px;
+
+  .project-number {
+    color: #00ff7f;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1px;
+  }
+
+  .project-category,
+  .project-year {
+    padding: 5px 10px;
+    border-radius: 15px;
+    font-size: 10px;
+    font-weight: 600;
+  }
+
+  .project-category {
+    color: #00ff7f;
+    background: rgba(0, 255, 127, 0.12);
+    border: 1px solid rgba(0, 255, 127, 0.2);
+  }
+
+  .project-year {
+    color: #ccc;
+    background: rgba(255, 255, 255, 0.08);
+  }
+}
+
+.project-achievements {
+  margin-bottom: 17px;
+
+  h4 {
+    margin: 0 0 10px;
+    color: #fff;
+    font-family: 'Helvetica Neue', sans-serif;
+    font-size: 13px;
+  }
+
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    li {
+      position: relative;
+      margin-bottom: 7px;
+      padding-left: 16px;
+      color: #bbb;
+      font-size: 12px;
+      line-height: 1.5;
+
+      &::before {
+        content: '›';
+        position: absolute;
+        left: 0;
+        top: -3px;
+        color: #00ff7f;
+        font-size: 18px;
+      }
+    }
+  }
+}
+
+.project-technologies {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+
+  span {
+    padding: 5px 10px;
+    color: #ddd;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.13);
+    border-radius: 15px;
+    font-family: 'Helvetica Neue', sans-serif;
+    font-size: 10px;
+  }
+}
+
+/* ---------- Ressources du projet (styles propres à cette page) ---------- */
+.parcours-page {
+  .project-resources {
+    margin-top: 22px;
+    padding-top: 17px;
+    border-top: 1px solid rgba(0, 255, 127, 0.18);
+
+    h5 {
+      margin: 0 0 13px;
+      color: #fff;
+      font-family: sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+  }
+
+  .resource-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+
+    .resource-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 12px;
+      color: #a7ffd5;
+      background: rgba(0, 255, 127, 0.08);
+      border: 1px solid rgba(0, 255, 127, 0.35);
+      border-radius: 8px;
+      text-decoration: none;
+      font-family: sans-serif;
+      font-size: 11px;
+      font-weight: 500;
+      transition: all 0.3s ease;
+
+      &:hover {
+        color: #064b35;
+        background: #00ff7f;
+        border-color: #00ff7f;
+        transform: translateY(-2px);
+      }
+    }
+  }
+}
+
+/* =====================================================
+   CERTIFICATIONS : carousel horizontal
+   ===================================================== */
+.certifications-carousel {
+  display: flex;
+  gap: 16px;
+  padding: 5px 2px 18px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+
+  &::-webkit-scrollbar {
+    height: 6px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 5px;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: #00ff7f;
+    border-radius: 5px;
+  }
+}
+
+.certification-card {
+  flex: 0 0 235px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  color: inherit;
+  text-decoration: none;
+  background: rgba(0, 255, 127, 0.05);
+  border: 1px solid rgba(0, 255, 127, 0.2);
+  border-radius: 12px;
+  scroll-snap-align: start;
+  transition: all 0.3s ease;
+
+  &:hover {
+    transform: translateY(-4px);
+    border-color: #00ff7f;
+    background: rgba(0, 255, 127, 0.1);
+
+    .certification-image img {
+      transform: scale(1.04);
+    }
+  }
+}
+
+.certification-image {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 125px;
+  padding: 10px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.95);
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transition: transform 0.3s ease;
+  }
+}
+
+.certification-info {
+  padding: 14px;
+
+  .certification-provider {
+    color: #00ff7f;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  h3 {
+    margin: 8px 0 4px;
+    color: #fff;
+    font-family: 'Helvetica Neue', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  p {
+    margin: 0 0 12px;
+    color: #999;
+    font-size: 11px;
+  }
+
+  .certification-view {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: #00ff7f;
+    font-size: 11px;
+    font-weight: 600;
+  }
+}
+
+/* =====================================================
+   LANGUES
+   ===================================================== */
+.languages-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.language-card {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  padding: 20px;
+  background: linear-gradient(
+    135deg,
+    rgba(0, 255, 127, 0.09),
+    rgba(255, 255, 255, 0.025)
+  );
+  border: 1px solid rgba(0, 255, 127, 0.2);
+  border-radius: 14px;
+  transition: all 0.3s ease;
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: -40px;
+    right: -35px;
+    width: 100px;
+    height: 100px;
+    border: 1px solid rgba(0, 255, 127, 0.12);
+    border-radius: 50%;
+    box-shadow: 0 0 0 12px rgba(0, 255, 127, 0.025),
+      0 0 0 25px rgba(0, 255, 127, 0.02);
+    pointer-events: none;
+  }
+
+  &:hover {
+    transform: translateY(-5px);
+    border-color: #00ff7f;
+    background: rgba(0, 255, 127, 0.1);
+    box-shadow: 0 12px 30px rgba(0, 255, 127, 0.1);
+
+    .language-symbol {
+      color: #000;
+      background: #00ff7f;
+      transform: rotate(-5deg);
+    }
+  }
+}
+
+.language-card-top {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.language-symbol {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  color: #00ff7f;
+  background: rgba(0, 255, 127, 0.12);
+  border: 1px solid rgba(0, 255, 127, 0.35);
+  border-radius: 13px;
+  font-family: sans-serif;
+  font-size: 23px;
+  font-weight: 700;
+  transition: all 0.3s ease;
+}
+
+.language-identity {
+  flex: 1;
+  min-width: 0;
+
+  h3 {
+    margin: 0 0 6px;
+    color: #fff;
+    font-family: 'Helvetica Neue', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  span {
+    color: #999;
+    font-size: 10px;
+    letter-spacing: 0.7px;
+    text-transform: uppercase;
+  }
+}
+
+.language-level-badge {
+  flex-shrink: 0;
+  padding: 6px 9px;
+  color: #00ff7f;
+  background: rgba(0, 255, 127, 0.1);
+  border: 1px solid rgba(0, 255, 127, 0.3);
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.language-card-footer {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 20px;
+  padding-top: 13px;
+  border-top: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.language-description {
+  color: #bbb;
+  font-family: 'Helvetica Neue', sans-serif;
+  font-size: 12px;
+}
+
+.language-document {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #00ff7f;
+  text-decoration: none;
+  font-size: 11px;
+  font-weight: 600;
+  transition: color 0.3s ease;
+
+  &:hover {
+    color: #fff;
+  }
+}
+
+/* =====================================================
+   ACTIVITÉS PARASCOLAIRES : galerie
+   ===================================================== */
+.activities-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  margin-top: 25px;
+}
+
+.activity-card {
+  min-width: 0;
+  overflow: hidden;
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.055),
+    rgba(255, 255, 255, 0.015)
+  );
+  border: 1px solid rgba(0, 255, 127, 0.16);
+  border-radius: 13px;
+  transition: all 0.35s ease;
+
+  &:hover {
+    transform: translateY(-5px);
+    border-color: rgba(0, 255, 127, 0.6);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+  }
+}
+
+.activity-image {
+  position: relative;
+  height: 210px;
+  overflow: hidden;
+  background: #222;
+
+  > img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    animation: galleryImageFade 0.6s ease;
+    transition: transform 0.5s ease;
+  }
+
+  &:hover > img {
+    transform: scale(1.05);
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 45% 0 0;
+    background: linear-gradient(to bottom, transparent, rgba(0, 0, 0, 0.65));
+    pointer-events: none;
+  }
 }
 
 .activity-no-image {
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
-    color: #00ff7f;
-    background: rgba(0, 255, 127, 0.04);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  height: 100%;
+  color: #00ff7f;
+  background: rgba(0, 255, 127, 0.04);
 
-    svg {
-        font-size: 35px;
-    }
+  svg {
+    font-size: 35px;
+  }
 
-    span {
-        font-size: 12px;
-        color: #999;
-    }
+  span {
+    color: #999;
+    font-size: 12px;
+  }
 }
-
-/* CATEGORY LABEL */
 
 .activity-category {
-    position: absolute;
-    top: 13px;
-    left: 13px;
-    z-index: 2;
-    padding: 6px 10px;
-    color: #00ff7f;
-    background: rgba(0, 0, 0, 0.72);
-    border: 1px solid rgba(0, 255, 127, 0.35);
-    border-radius: 20px;
-    font-size: 10px;
-    font-weight: 600;
-    backdrop-filter: blur(5px);
+  position: absolute;
+  top: 13px;
+  left: 13px;
+  z-index: 2;
+  max-width: calc(100% - 26px);
+  padding: 6px 10px;
+  color: #00ff7f;
+  background: rgba(0, 0, 0, 0.72);
+  border: 1px solid rgba(0, 255, 127, 0.35);
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 600;
+  backdrop-filter: blur(5px);
 }
 
-/* GALLERY CONTROLS */
-
 .gallery-arrow {
-    position: absolute;
-    z-index: 3;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 32px;
-    height: 32px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border: 1px solid rgba(255, 255, 255, 0.4);
-    border-radius: 50%;
-    color: #fff;
-    background: rgba(0, 0, 0, 0.55);
-    cursor: pointer;
-    transition: all 0.25s ease;
+  position: absolute;
+  top: 50%;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 50%;
+  transform: translateY(-50%);
+  cursor: pointer;
+  transition: all 0.25s ease;
 
-    &:hover {
-        color: #000;
-        background: #00ff7f;
-        border-color: #00ff7f;
-    }
+  &:hover {
+    color: #000;
+    background: #00ff7f;
+    border-color: #00ff7f;
+  }
 }
 
 .gallery-previous {
-    left: 10px;
+  left: 10px;
 }
 
 .gallery-next {
-    right: 10px;
+  right: 10px;
 }
 
 .gallery-pagination {
-    position: absolute;
-    z-index: 3;
-    bottom: 13px;
-    left: 50%;
-    transform: translateX(-50%);
-    display: flex;
-    align-items: center;
-    gap: 6px;
+  position: absolute;
+  bottom: 13px;
+  left: 50%;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 70%;
+  flex-wrap: wrap;
+  justify-content: center;
+  transform: translateX(-50%);
 
-    button {
-        width: 6px;
-        height: 6px;
-        padding: 0;
-        border: none;
-        border-radius: 10px;
-        background: rgba(255, 255, 255, 0.55);
-        cursor: pointer;
-        transition: all 0.3s ease;
+  button {
+    width: 6px;
+    height: 6px;
+    padding: 0;
+    background: rgba(255, 255, 255, 0.55);
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
 
-        &.active {
-            width: 20px;
-            background: #00ff7f;
-        }
+    &.active {
+      width: 20px;
+      background: #00ff7f;
     }
+  }
 }
 
 .gallery-counter {
-    position: absolute;
-    z-index: 3;
-    right: 12px;
-    bottom: 12px;
-    color: #fff;
-    font-size: 10px;
-    font-weight: 600;
-    text-shadow: 0 1px 4px #000;
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  z-index: 3;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 600;
+  text-shadow: 0 1px 4px #000;
 }
-
-/* ACTIVITY INFORMATION */
 
 .activity-content {
-    position: relative;
-    padding: 20px;
+  position: relative;
+  padding: 20px;
 
-    .activity-icon {
-        width: 37px;
-        height: 37px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        margin-bottom: 13px;
-        color: #00ff7f;
-        background: rgba(0, 255, 127, 0.1);
-        border: 1px solid rgba(0, 255, 127, 0.25);
-        border-radius: 10px;
-        font-size: 16px;
-    }
+  .activity-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 37px;
+    height: 37px;
+    margin-bottom: 13px;
+    color: #00ff7f;
+    background: rgba(0, 255, 127, 0.1);
+    border: 1px solid rgba(0, 255, 127, 0.25);
+    border-radius: 10px;
+    font-size: 16px;
+  }
 
-    .activity-role {
-        display: inline-block;
-        margin-bottom: 8px;
-        color: #00ff7f;
-        font-size: 10px;
-        font-weight: 600;
-        text-transform: uppercase;
-        letter-spacing: 0.7px;
-    }
+  .activity-role {
+    display: inline-block;
+    margin-bottom: 8px;
+    color: #00ff7f;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.7px;
+    text-transform: uppercase;
+  }
 
-    h3 {
-        margin: 0 0 7px;
-        color: #fff;
-        font-size: 17px;
-        font-weight: 600;
-        font-family: 'Helvetica Neue', sans-serif;
-    }
+  h3 {
+    margin: 0 0 7px;
+    color: #fff;
+    font-family: 'Helvetica Neue', sans-serif;
+    font-size: 17px;
+    font-weight: 600;
+  }
 
-    h4 {
-        margin: 0 0 12px;
-        color: #999;
-        font-size: 12px;
-        font-weight: 500;
-        line-height: 1.5;
-    }
+  h4 {
+    margin: 0 0 12px;
+    color: #999;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.5;
+  }
 
-    p {
-        margin: 0;
-        color: #bbb;
-        font-size: 12px;
-        line-height: 1.7;
-        font-family: 'Helvetica Neue', sans-serif;
-    }
-}
-
-/* RESPONSIVE */
-
-@media screen and (max-width: 900px) {
-    .activities-gallery {
-        grid-template-columns: 1fr;
-    }
-
-    .activity-image {
-        height: 250px;
-    }
-}
-
-@media screen and (max-width: 520px) {
-    .activity-image {
-        height: 200px;
-    }
-
-    .activity-content {
-        padding: 16px;
-    }
-
-    .activity-content h3 {
-        font-size: 15px;
-    }
+  p {
+    margin: 0;
+    color: #bbb;
+    font-family: 'Helvetica Neue', sans-serif;
+    font-size: 12px;
+    line-height: 1.7;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .activity-card,
-    .activity-image > img,
-    .gallery-arrow {
-        transition: none;
-        animation: none;
-    }
+  .activity-card,
+  .activity-image > img,
+  .gallery-arrow {
+    transition: none;
+    animation: none;
+  }
 }
 
-/* ==============================
-   ANIMATIONS
-================================ */
+/* =====================================================
+   DESKTOP ÉTROIT (1025px – 1200px)
+   La colonne de droite est étroite : galerie sur 1 colonne
+   ===================================================== */
+@media screen and (min-width: 1025px) and (max-width: 1200px) {
+  .activities-gallery {
+    grid-template-columns: 1fr;
+  }
 
-@keyframes parcoursFadeIn {
-    from {
-        opacity: 0;
-        transform: translateY(20px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+  .activity-image {
+    height: 230px;
+  }
 }
 
-/* ==============================
-   RESPONSIVE
-================================ */
+/* =====================================================
+   TABLETTE + MOBILE (≤ 1024px)
+   1 colonne : titre → texte → contenu (scroll de la page)
+   ===================================================== */
+@media screen and (max-width: 1024px) {
+  .container.projects-page {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto auto;
+    grid-template-areas:
+      'title'
+      'intro'
+      'content';
+    align-content: start;
+    align-items: start;
+    row-gap: 10px;
+    padding: 90px 8% 90px calc(60px + 6%);
 
-@media screen and (max-width: 1200px) {
+    .parcours-title {
+      margin: 0 0 10px;
+      font-size: clamp(22px, 6.4vw, 48px);
+      white-space: nowrap;
+
+      &:before,
+      &:after {
+        left: 0;
+      }
+    }
+
+    .parcours-intro {
+      > p {
+        margin-bottom: 10px;
+        font-size: clamp(13px, 2.4vw, 16px);
+        line-height: 1.7;
+        text-align: left;
+        hyphens: auto;
+      }
+    }
+
+    /* Le contenu s'écoule dans la page : plus de scroll interne */
     .parcours-container {
-        width: 54%;
-        right: 3%;
+      align-self: start;
+      width: 100%;
+      height: auto;
+      margin-top: 10px;
+      padding: 0;
+      overflow: visible;
     }
+  }
 
-    .activities-gallery {
-        grid-template-columns: 1fr;
-    }
-
-    .activity-card:last-child:nth-child(odd) {
-        grid-column: auto;
-    }
+  .parcours-summary {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px 20px;
+    margin-top: 20px;
+  }
 }
 
-@media screen and (max-width: 900px) {
-    .parcours-container {
-        width: 55%;
-    }
-
-    .languages-grid {
-        grid-template-columns: 1fr;
-    }
-}
-
+/* =====================================================
+   MOBILE (≤ 768px) : sidebar devenue barre du bas
+   ===================================================== */
 @media screen and (max-width: 768px) {
-    .parcours-container {
-        position: relative;
-        top: auto;
-        right: auto;
-        transform: none;
-        width: 100%;
-        height: auto;
-        max-height: none;
-        padding: 20px;
-        margin-top: 20px;
-    }
+  .container.projects-page {
+    padding: 70px 6% 110px; // 110px = place pour la barre du bas
+  }
 
-    .parcours-page .text-zone {
-        position: relative;
-        left: auto;
-        top: auto;
-        transform: none;
-        width: 100%;
-        margin-bottom: 25px;
-    }
+  .parcours-section .section-title {
+    font-size: 21px;
+  }
 
-    .parcours-summary {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 12px;
-    }
-
-    .parcours-section .section-title {
-        font-size: 21px;
-    }
-
-    .activities-gallery {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .activity-image {
-        height: 150px;
-    }
-
-    .languages-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
+  .activity-image {
+    height: 160px;
+  }
 }
 
+/* =====================================================
+   PETITS TÉLÉPHONES (≤ 520px)
+   ===================================================== */
 @media screen and (max-width: 520px) {
-    .parcours-container {
-        padding: 15px;
-    }
+  .container.projects-page {
+    padding: 60px 5% 110px;
+  }
 
-    .parcours-summary {
-        grid-template-columns: 1fr;
-    }
+  .parcours-summary {
+    grid-template-columns: 1fr;
+  }
 
-    .academic-project-card,
-    .education-card {
-        padding: 16px;
-    }
+  .parcours-section .section-title {
+    font-size: 19px;
+  }
 
-    .activities-gallery,
-    .languages-grid {
-        grid-template-columns: 1fr;
-    }
+  .academic-project-card,
+  .education-card {
+    padding: 16px;
+  }
 
-    .activity-image {
-        height: 190px;
-    }
+  .activities-gallery,
+  .languages-grid {
+    grid-template-columns: 1fr;
+  }
 
-    .parcours-section .section-title {
-        font-size: 19px;
-    }
+  .activity-image {
+    height: 200px;
+  }
 
-    .certification-card {
-        flex-basis: 210px;
+  .activity-content {
+    padding: 16px;
+
+    h3 {
+      font-size: 15px;
     }
+  }
+
+  .language-card {
+    padding: 16px;
+  }
+
+  .language-card-top {
+    gap: 9px;
+  }
+
+  .language-symbol {
+    width: 44px;
+    height: 44px;
+  }
+
+  .language-level-badge {
+    font-size: 10px;
+  }
+
+  .certification-card {
+    flex-basis: 210px;
+  }
 }

@@ -31,6 +31,9 @@ import './index.scss'
 // ============================================
 
 const github = 'https://github.com/ECHARHBILI-Elhoussaine'
+const demomanagem = 'https://drive.google.com/file/d/1dH6vwMmhvDwCdTM3uARXYv0shfQCcw-R/view?usp=sharing'
+const demodevosoft = 'https://drive.google.com/file/d/113r-3JrSCuERjkVX8UWlyHImI8behqiO/view?usp=sharing'
+const demoarefo = 'https://drive.google.com/file/d/1vB3Ty5_JXLez8ENLQXdMY8MBk0TJqv_L/view?usp=sharing'
 
 // ============================================
 // RESSOURCES DES EXPÉRIENCES PROFESSIONNELLES
@@ -176,7 +179,7 @@ const workExperience = [
       figma: '/maquettage/stages/arefo.pdf',
       report: '/rapports/stages/arefo.pdf',
       presentation: '/presentation/stages/arefo.pdf',
-      demo: '/demo/stages/arefo.mp4',
+      demo: demoarefo,
       certificate: '/attestations/arefo.pdf',
     },
   },
@@ -210,7 +213,7 @@ const workExperience = [
     resources: {
       github: github,
       design: '/conception/stages/devosoft.pdf',
-      demo: '/demo/stages/devosoft.mp4',
+      demo: demodevosoft,
       certificate: '/attestations/devosoft.pdf',
     },
   },
@@ -266,7 +269,7 @@ const workExperience = [
 
     resources: {
       github: github,
-      demo: '/demo/stages/managem.mp4',
+      demo: demomanagem,
       certificate: '/managem.pdf',
     },
   },
@@ -370,30 +373,22 @@ const Experience = () => {
   return (
     <>
       <div className="container experience-page">
-        <div className="text-zone">
-          <h1>
-            &nbsp;&nbsp;
-            <AnimatedLetters
-              letterClass={letterClass}
-              strArray={experienceArray}
-              idx={15}
-            />
-          </h1>
+        <h1 className="experience-title">
+          &nbsp;&nbsp;&nbsp;<AnimatedLetters
+            letterClass={letterClass}
+            strArray={experienceArray}
+            idx={15}
+          />
+        </h1>
 
+        <div className="experience-intro">
           <p>
-            Mon parcours professionnel s’articule autour de trois axes :
-            <br />
-            la digitalisation des processus métiers, l’intégration de
-            <br />
-            l’intelligence artificielle et l’automatisation des activités.
-            <br />
-            À travers mes différentes expériences, j’ai contribué à la
-            <br />
-            conception de solutions digitales, à la valorisation des
-            <br />
-            données et au développement d’outils intelligents d’aide
-            <br />
-            à la décision.
+            Mon parcours professionnel s’articule autour de trois axes : la
+            digitalisation des processus métiers, l’intégration de l’intelligence
+            artificielle et l’automatisation des activités. À travers mes
+            différentes expériences, j’ai contribué à la conception de solutions
+            digitales, à la valorisation des données et au développement d’outils
+            intelligents d’aide à la décision.
           </p>
         </div>
 
