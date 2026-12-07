@@ -70,8 +70,8 @@ const workExperience = [
 
     resources: {
       github: github,
-      design: '/conception/stages/bouygues.pdf',
-      report: '/rapports/stages/bouygues.pdf',
+      design: '/Conception/stages/bouygues.pdf',
+      report: '/Rapports/stages/bouygues.pdf',
       presentation: '/presentation/stages/bouygues.pdf',
       certificate: '/attestations/bouygues.pdf',
     },
@@ -105,7 +105,7 @@ const workExperience = [
 
     resources: {
       github: github,
-      design: '/conception/stages/jesa.pdf',
+      design: '/Conception/stages/jesa.pdf',
       figma: '/maquettage/stages/jesa.pdf',
       certificate: '/attestations/jesa.pdf',
     },
@@ -139,7 +139,7 @@ const workExperience = [
 
     resources: {
       github: github,
-      design: '/conception/stages/novelis.pdf',
+      design: '/Conception/stages/novelis.pdf',
       figma: '/maquettage/stages/novelis.pdf',
       certificate: '/attestations/novelis.pdf',
     },
@@ -175,9 +175,9 @@ const workExperience = [
 
     resources: {
       github: github,
-      design: '/conception/stages/arefo.pdf',
+      design: '/Conception/stages/arefo.pdf',
       figma: '/maquettage/stages/arefo.pdf',
-      report: '/rapports/stages/arefo.pdf',
+      report: '/Rapports/stages/arefo.pdf',
       presentation: '/presentation/stages/arefo.pdf',
       demo: demoarefo,
       certificate: '/attestations/arefo.pdf',
@@ -212,7 +212,7 @@ const workExperience = [
 
     resources: {
       github: github,
-      design: '/conception/stages/devosoft.pdf',
+      design: '/Conception/stages/devosoft.pdf',
       demo: demodevosoft,
       certificate: '/attestations/devosoft.pdf',
     },

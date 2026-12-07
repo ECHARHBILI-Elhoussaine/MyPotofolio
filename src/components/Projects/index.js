@@ -136,12 +136,12 @@ const education = [
 
 const github = 'https://github.com/ECHARHBILI-Elhoussaine'
 
-const conceptionandroid = '/conception/projets/android.pdf'
+const conceptionandroid = '/Conception/projets/android.pdf'
 const figmaandroid = '/maquettage/projets/android.pdf'
 
-const rapportandroid = '/rapports/projets/android.pdf'
-const rapportdijkstra = '/rapports/projets/dijkstra.pdf'
-const rapportjee = '/rapports/projets/jee.pdf'
+const rapportandroid = '/Rapports/projets/android.pdf'
+const rapportdijkstra = '/Rapports/projets/dijkstra.pdf'
+const rapportjee = '/Rapports/projets/jee.pdf'
 
 const presentationandroid = '/presentation/projets/android.pdf'
 const presentationdijkstra = '/presentation/projets/dijkstra.pdf'
