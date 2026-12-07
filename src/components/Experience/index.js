@@ -270,7 +270,7 @@ const workExperience = [
     resources: {
       github: github,
       demo: demomanagem,
-      certificate: '/managem.pdf',
+      certificate: '/attestations/managem.pdf',
     },
   },
 
@@ -299,7 +299,7 @@ const workExperience = [
 
     resources: {
       github: github,
-      certificate: '/eleat.pdf',
+      certificate: '/attestations/eleat.pdf',
     },
   },
 ]
