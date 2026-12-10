@@ -30,13 +30,14 @@ import './index.scss'
 // LIENS GITHUB
 // ============================================
 
-const gitmanagem = 'https://github.com/ECHARHBILI-Elhoussaine/Gestion-des-Stocks-Managem.git'
-const gitdevosoft1 = 'https://github.com/ECHARHBILI-Elhoussaine/Atlantis-Devosoft.git'
-const gitdevosoft2 = 'https://github.com/ECHARHBILI-Elhoussaine/Gestion-d-entreprise-Devosoft.git'
-const gitarefo = 'https://github.com/ECHARHBILI-Elhoussaine/Backend-Raed-AREFO.git'
-const gitnovelis = 'https://github.com/ECHARHBILI-Elhoussaine/JiraTracker-Novelis.git'
-const gitjesa = 'https://github.com/ECHARHBILI-Elhoussaine/AutoNetSecure-Jesa.git'
-const gitbouygues = 'https://github.com/ECHARHBILI-Elhoussaine/Qoozy-Salesforce-Bouygues.git'
+// const gitmanagem = 'https://github.com/ECHARHBILI-Elhoussaine/Gestion-des-Stocks-Managem.git'
+// const gitdevosoft1 = 'https://github.com/ECHARHBILI-Elhoussaine/Atlantis-Devosoft.git'
+// const gitdevosoft2 = 'https://github.com/ECHARHBILI-Elhoussaine/Gestion-d-entreprise-Devosoft.git'
+// const gitarefo = 'https://github.com/ECHARHBILI-Elhoussaine/Backend-Raed-AREFO.git'
+// const gitnovelis = 'https://github.com/ECHARHBILI-Elhoussaine/JiraTracker-Novelis.git'
+// const gitjesa = 'https://github.com/ECHARHBILI-Elhoussaine/AutoNetSecure-Jesa.git'
+// const gitbouygues = 'https://github.com/ECHARHBILI-Elhoussaine/Qoozy-Salesforce-Bouygues.git'
+ const github = 'https://github.com/ECHARHBILI-Elhoussaine/Qoozy-Salesforce-Bouygues.git'
 
 
 const demomanagem = 'https://drive.google.com/file/d/1dH6vwMmhvDwCdTM3uARXYv0shfQCcw-R/view?usp=sharing'
@@ -77,7 +78,7 @@ const workExperience = [
     ],
 
     resources: {
-      github: gitbouygues,
+      github: github,
       design: '/Conception/stages/bouygues.pdf',
       report: '/Rapports/stages/bouygues.pdf',
       presentation: '/presentation/stages/bouygues.pdf',
@@ -112,7 +113,7 @@ const workExperience = [
     ],
 
     resources: {
-      github: gitjesa,
+      github: github,
       design: '/Conception/stages/jesa.pdf',
       figma: '/maquettage/stages/jesa.pdf',
       certificate: '/attestations/jesa.pdf',
@@ -146,7 +147,7 @@ const workExperience = [
     ],
 
     resources: {
-      github: gitnovelis,
+      github: github,
       design: '/Conception/stages/novelis.pdf',
       figma: '/maquettage/stages/novelis.pdf',
       certificate: '/attestations/novelis.pdf',
@@ -182,7 +183,7 @@ const workExperience = [
     ],
 
     resources: {
-      github: gitarefo,
+      github: github,
       design: '/Conception/stages/arefo.pdf',
       figma: '/maquettage/stages/arefo.pdf',
       report: '/Rapports/stages/arefo.pdf',
@@ -219,7 +220,7 @@ const workExperience = [
     ],
 
     resources: {
-      github: gitdevosoft2,
+      github: github,
       design: '/Conception/stages/devosoft.pdf',
       demo: demodevosoft,
       certificate: '/attestations/devosoft.pdf',
@@ -248,7 +249,7 @@ const workExperience = [
     ],
 
     resources: {
-      github: gitdevosoft1,
+      github: github,
       certificate: '/attestations/devosoft2.pdf',
     },
   },
@@ -276,7 +277,7 @@ const workExperience = [
     ],
 
     resources: {
-      github: gitmanagem,
+      github: github,
       demo: demomanagem,
       certificate: '/attestations/managem.pdf',
     },
