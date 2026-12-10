@@ -183,7 +183,7 @@ const workExperience = [
     ],
 
     resources: {
-      github: github,
+      github: gitarefo,
       design: '/Conception/stages/arefo.pdf',
       figma: '/maquettage/stages/arefo.pdf',
       report: '/Rapports/stages/arefo.pdf',
@@ -220,7 +220,7 @@ const workExperience = [
     ],
 
     resources: {
-      github: github,
+      github: gitdevosoft2,
       design: '/Conception/stages/devosoft.pdf',
       demo: demodevosoft,
       certificate: '/attestations/devosoft.pdf',
@@ -249,7 +249,7 @@ const workExperience = [
     ],
 
     resources: {
-      github: github,
+      github: gitdevosoft1,
       certificate: '/attestations/devosoft2.pdf',
     },
   },
@@ -277,7 +277,7 @@ const workExperience = [
     ],
 
     resources: {
-      github: github,
+      github: gitmanagem,
       demo: demomanagem,
       certificate: '/attestations/managem.pdf',
     },
