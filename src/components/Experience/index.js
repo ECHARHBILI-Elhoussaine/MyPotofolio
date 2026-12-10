@@ -36,7 +36,7 @@ import './index.scss'
 // const gitarefo = 'https://github.com/ECHARHBILI-Elhoussaine/Backend-Raed-AREFO.git'
 // const gitnovelis = 'https://github.com/ECHARHBILI-Elhoussaine/JiraTracker-Novelis.git'
 // const gitjesa = 'https://github.com/ECHARHBILI-Elhoussaine/AutoNetSecure-Jesa.git'
-// const gitbouygues = 'https://github.com/ECHARHBILI-Elhoussaine/Qoozy-Salesforce-Bouygues.git'
+ const gitbouygues = 'https://github.com/ECHARHBILI-Elhoussaine/Qoozy-Salesforce-Bouygues.git'
  const github = 'https://github.com/ECHARHBILI-Elhoussaine/Qoozy-Salesforce-Bouygues.git'
 
 
@@ -78,7 +78,7 @@ const workExperience = [
     ],
 
     resources: {
-      github: github,
+      github: gitbouygues,
       design: '/Conception/stages/bouygues.pdf',
       report: '/Rapports/stages/bouygues.pdf',
       presentation: '/presentation/stages/bouygues.pdf',
